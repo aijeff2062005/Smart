@@ -1,0 +1,4 @@
+RESPONSE_COMPOSER_MODEL_NAME = "response_composer_agent"
+RESPONSE_COMPOSER_AGENT_APP_NAME = "response_composer_agent"
+RESPONSE_COMPOSER_UNIT_RESPONSES_STATE_KEY = "response_composer_unit_responses"
+RESPONSE_COMPOSER_FINAL_RESPONSE_STATE_KEY = "response_composer_final_response"

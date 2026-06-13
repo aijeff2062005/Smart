@@ -1,0 +1,1330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmn:definitions xmlns:dmn="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns="https://kie.apache.org/dmn/_SEGMENT_PLAYBOOK_V1" xmlns:feel="http://www.omg.org/spec/DMN/20180521/FEEL/" xmlns:kie="http://www.drools.org/kie/dmn/1.2" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="_DEF_SEGMENT_PLAYBOOK_V1" name="playbook" typeLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/" namespace="https://kie.apache.org/dmn/_SEGMENT_PLAYBOOK_V1">
+  <dmn:extensionElements/>
+  <dmn:decision id="_DEC_OUTPUT" name="output">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_OUTPUT" name="output" typeRef="Any"/>
+    <dmn:informationRequirement id="_IR_RESOLVED_MAIN_SEGMENT">
+      <dmn:requiredInput href="#_IN_RESOLVED_MAIN_SEGMENT"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_95E11456-4151-4E2F-AF95-A2EABFE94920">
+      <dmn:requiredInput href="#_IN_HAS_LANDLORD_PROPERTY_COUNT"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_83D3BDED-49DD-4FA0-BACE-B85B8CE084E2">
+      <dmn:requiredInput href="#_IN_HAS_LANDLORD_MANAGEMENT_MODE"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_2F1BD315-C221-448E-945E-6F51D96842C3">
+      <dmn:requiredInput href="#_IN_HAS_LANDLORD_RENTAL_GOAL"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_DE7EFB52-4FAE-4D99-95FD-ED0798965F35">
+      <dmn:requiredInput href="#_IN_HAS_OWNER_DISPOSAL_INTENT"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_4A32E085-3DF5-47C3-837C-C495ABBE7854">
+      <dmn:requiredInput href="#_IN_HAS_OWNER_POST_SALE_PLAN"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_3A972274-61D1-4014-82BB-38DA1A6F3744">
+      <dmn:requiredInput href="#_IN_HAS_OWNER_DISPOSAL_TIMELINE"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_5B878193-80E8-4119-90AB-CE6A2ADCAF3D">
+      <dmn:requiredInput href="#_IN_HAS_TENANT_RENTAL_PURPOSE"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_9941A977-4907-4906-824A-9E661D486593">
+      <dmn:requiredInput href="#_IN_HAS_TENANT_LEASE_DURATION"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_7D33C1B0-7A1B-48D8-9217-3833CAEA9DC4">
+      <dmn:requiredInput href="#_IN_HAS_TENANT_RELOCATION_ORIGIN"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_727B43A1-4B95-48B1-B729-FBBCC5B831C2">
+      <dmn:requiredInput href="#_IN_HAS_BUYER_PURCHASE_PURPOSE"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_B5029FB1-9889-4FCC-BAC0-EB3E48BED5F5">
+      <dmn:requiredInput href="#_IN_HAS_BUYER_POST_PURCHASE_EXPECTATION"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_CB2C4B0E-F2AF-43A4-B58D-40276C338314">
+      <dmn:requiredInput href="#_IN_HAS_BUYER_RENOVATION_READINESS"/>
+    </dmn:informationRequirement>
+    <dmn:decisionTable id="_DT_OUTPUT" typeRef="Any" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
+      <dmn:input id="_DTO_I1">
+        <dmn:inputExpression id="_B57E9634-DFD0-4FDB-90FA-EE2F9D90369B" typeRef="string">
+          <dmn:text>resolved_main_segment</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I2">
+        <dmn:inputExpression id="_CB5ED854-118B-4C35-9476-44207018D2FE" typeRef="boolean">
+          <dmn:text>has_landlord_property_count</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I3">
+        <dmn:inputExpression id="_15064663-E2E2-4FD3-B5B7-5DE16F1546B7" typeRef="boolean">
+          <dmn:text>has_landlord_management_mode</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I4">
+        <dmn:inputExpression id="_35D6C87C-7847-48E0-A406-95D1E0001E7C" typeRef="boolean">
+          <dmn:text>has_landlord_rental_goal</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I5">
+        <dmn:inputExpression id="_550884EE-301F-434A-A89B-D788E4D2C82A" typeRef="boolean">
+          <dmn:text>has_owner_disposal_intent</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I6">
+        <dmn:inputExpression id="_860659DB-73B8-4468-937A-F5DD220CDA84" typeRef="boolean">
+          <dmn:text>has_owner_post_sale_plan</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I7">
+        <dmn:inputExpression id="_1311E827-E60D-4634-944C-A4936FBB05EE" typeRef="boolean">
+          <dmn:text>has_owner_disposal_timeline</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I8">
+        <dmn:inputExpression id="_66FBF108-35DE-42B9-9686-6E4219889E71" typeRef="boolean">
+          <dmn:text>has_tenant_rental_purpose</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I9">
+        <dmn:inputExpression id="_0C4CAC3C-AEAE-4FAB-93C6-BC48721CF148" typeRef="boolean">
+          <dmn:text>has_tenant_lease_duration</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I10">
+        <dmn:inputExpression id="_C429FDFA-3B93-4356-A6CB-321F9C94A906" typeRef="boolean">
+          <dmn:text>has_tenant_relocation_origin</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I11">
+        <dmn:inputExpression id="_09EEDB25-C767-4F43-9193-CD8FF02E4DF7" typeRef="boolean">
+          <dmn:text>has_buyer_purchase_purpose</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I12">
+        <dmn:inputExpression id="_8880D2C8-39A0-4EA4-9F1C-858434E9F882" typeRef="boolean">
+          <dmn:text>has_buyer_post_purchase_expectation</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_DTO_I13">
+        <dmn:inputExpression id="_5E9A5FCB-2124-4A22-B52B-42215FF69201" typeRef="boolean">
+          <dmn:text>has_buyer_renovation_readiness</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:output id="_DTO_O1" name="question_code" typeRef="string"/>
+      <dmn:output id="_DTO_O2" name="answer_hint" typeRef="Any"/>
+      <dmn:output id="_DTO_O3" name="cta_hint" typeRef="Any"/>
+      <dmn:annotation name=""/>
+      <dmn:rule id="_DTO_R2">
+        <dmn:inputEntry id="_6F4FB19D-ED74-4E37-9ECD-CB15441D8729">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_D1861FA9-B190-4CC0-99D0-88CD63265928">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_4C56CC47-702E-44FC-92AB-203992BCF68B">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E699EE3D-8775-483F-A914-61383A7D3CEE">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_00DC48E3-0E7E-4BCB-AC24-FE4F420DA3C3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C502050D-AF54-49EB-9617-50B1D2857CB1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_8D28D469-B08D-44CE-B486-6BCFCC8D39D9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_413E0BF8-9145-46E7-AD7C-14163A942938">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_6590FC60-F44E-4F99-889D-C3DD246A745F">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_11C2D735-BBC0-473B-8440-5B8D35D7F8DA">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E5717662-DC8D-4EDA-B561-AE48B39F6BB7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1E28FA2D-AD74-4607-9922-1305FB0F4CBC">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_B44BC616-995F-404F-BF51-622651534B46">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_27D966A9-F27D-425B-9D0E-36CEABF653E1">
+          <dmn:text>"Q-L1"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_1313CF5A-AE13-4AF0-ACFB-B561AB9B507B">
+          <dmn:text>"Bạn đang có bao nhiêu BĐS cần cho thuê?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_F714FEE6-3F8F-4E4F-A645-018A3C24691C">
+          <dmn:text>[{"name":"1 căn","link":null,"option_id":"Q-L1_A"},{"name":"2-5 căn","link":null,"option_id":"Q-L1_B"},{"name":"6-20 căn","link":null,"option_id":"Q-L1_C"},{"name":"Hơn 20 căn","link":null,"option_id":"Q-L1_D"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R3">
+        <dmn:inputEntry id="_403DB4F1-309A-42AD-9C73-9F1A54BB95B6">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_6326C1E1-75E0-41CB-8277-4075957C4680">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2C938651-8871-4F37-83E0-26B820D1DF8F">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_AAB2D2BD-E151-4AB4-975E-C9A583A71238">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_634775B7-36AA-49AE-AB48-DCB26DCFA604">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_D9136B79-F1B2-46F0-BB97-6EE5B6767660">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_6E8E87A9-B058-402C-872E-BEC405AD6AD7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_A53A209A-3B7B-43FE-8E7F-7E322AC007FC">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_7BC8684D-3FAF-41F5-9EC3-F93574C65930">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0FA54980-DD67-4838-822D-4DEAC6272C35">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_61552E20-BFF3-4F5A-AD3F-B566695178A8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_71C0A0D9-5B4B-4D34-9B7C-AEE3BC1B211B">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0AD3453A-853C-485B-A0BB-246D5F51401C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_7450E417-2000-4234-BE2F-046901DE7C99">
+          <dmn:text>"Q-L2"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_15B3F369-4736-4EEE-B21D-3E116D58C306">
+          <dmn:text>"Bạn đang quản lý việc cho thuê theo cách nào?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_4DE9B4FF-B112-4363-AC0A-D46509EAC9F5">
+          <dmn:text>[{"name":"Tự quản lý khách","link":null,"option_id":"Q-L2_A"},{"name":"Agent hỗ trợ 1 phần","link":null,"option_id":"Q-L2_B"},{"name":"Thuê quản lý toàn bộ","link":null,"option_id":"Q-L2_C"},{"name":"Có team phụ trách","link":null,"option_id":"Q-L2_D"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R4">
+        <dmn:inputEntry id="_A0DFD907-09BF-4230-8153-44EE06C8DACD">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_73E17968-78BB-4F34-B9E4-B6B632C0BEE6">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DFA58B94-C3F8-41A3-9B0E-E9C050E150C5">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E87033BE-6B44-4E58-B0CE-155F6A3A9FF9">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_869516F8-A742-4CBB-987D-3633F2590FBF">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_CF37FC59-9551-4C47-8821-B87FEF895893">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_933741CE-C1E7-4E27-B968-52B97E7FC70E">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_4AC63E33-62D4-42D2-BCB9-9A25E0EAC200">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FA66759B-754B-4ACE-A6D9-E1E284B7255D">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_CB327692-ADB6-4680-9789-97C8A37E52F3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_8927135A-0BEC-4D51-9C65-93FEBE96F964">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_EC25D582-04D9-4AED-993A-3000F7E21344">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_72469C73-1F6C-4552-BEBE-777AFB1A6B0F">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_DCC61676-9EAD-4F19-9D65-15EC7B3C6CB8">
+          <dmn:text>"Q-L3"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_617F3399-8968-4A9C-B961-2ED6704C06A0">
+          <dmn:text>"Mục tiêu chính khi cho thuê BĐS của bạn là gì?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_31D95DD0-4B0C-4D82-94D0-4D540F2D6445">
+          <dmn:text>[{"name":"Tạo thêm thu nhập","link":null,"option_id":"Q-L3_A"},{"name":"Tối ưu lợi nhuận","link":null,"option_id":"Q-L3_B"},{"name":"Giữ tài sản sinh lời","link":null,"option_id":"Q-L3_C"},{"name":"Đầu tư chuyên nghiệp","link":null,"option_id":"Q-L3_D"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_91E84A35-F4D9-421A-8B04-F3971A69A399">
+        <dmn:inputEntry id="_3F634F0D-4694-4DF0-A3CD-38DCF345C5BD">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_934E7931-EE74-4D78-962E-0CFD389D9CD0">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_59F0A588-CC55-4913-9FDE-74DE6D052882">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_02B5AA03-3660-4481-A300-5E8BB06C5C33">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_69CB55FF-C1F5-4D70-A58C-89BFD0D4080D">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_D55EACD7-A85B-4134-9EEC-29FD078678AD">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0820ABB4-BFCE-4168-88C1-D8A43B9BF70B">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_674DEA33-4858-414C-BD99-6B0101C2A4D5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2DE0489F-DF07-413D-8BEA-7B17F22326B2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_10783208-B258-4B67-9ED9-F97F055C6E5B">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_ED9C3997-887B-4BAC-A915-75D4FC679571">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_83B63C4A-CD2C-41FF-B10E-EDEEA54D28A0">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_26BCD768-C791-476A-ACE4-857AE4004641">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_D1229809-E1B7-44CD-926E-724F40540CED">
+          <dmn:text>"Q-L4"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_EE59E643-05AC-4B6A-A7E0-A7701C970709">
+          <dmn:text>"Bạn đang có bất động sản muốn cho thuê ở khu vực nào ạ? Mình có thể chia sẻ thêm mức giá thị trường và nhu cầu thuê hiện tại để mình tối ưu hiệu quả."</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_41EBC4CF-CF7F-46A6-B403-C146797E81BF">
+          <dmn:text/>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R6">
+        <dmn:inputEntry id="_EA8572FC-D583-473E-BE6F-05E9F721A68E">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DF6E0685-F0C8-4606-9A46-68F37806BD0A">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_281C1B4B-2BA9-45A1-8446-778EAE3B8839">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_B8C73F7D-5DB2-46AE-B36C-6D697346718C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_767D8EB7-413A-442E-AB24-12434B2416BC">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_3E9A8E36-7A19-451A-B55D-1D4B125CFA21">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FE422A19-FC16-4772-A615-A02E543B1BC9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2808FC1D-57C5-44AD-9DE0-2D8471E1A176">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_82E83110-9E08-4264-A534-CE8658F7D282">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DF66689A-015C-42DA-B8B7-D9EFD2DACAB4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_76E04F1F-3093-4846-ADCC-72B70984F1FA">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_B02BCFB9-8EAE-47E6-B355-EA3D40E5E959">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_CF8F0C80-907A-4131-AA94-917A6838DE42">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_05CCE02E-89CF-43A6-ACF0-2C225F497BCF">
+          <dmn:text>"Q-O1"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_ADCB2789-FC9A-4113-ACB7-2191F715FFC7">
+          <dmn:text>"Bạn đang muốn làm gì với BĐS này?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_C93D658F-8D3E-4486-B2BA-8DB794E812D9">
+          <dmn:text>[{"name":"Bán để đổi nhà","link":null,"option_id":"Q-O1_A"},{"name":"Bán, không mua lại","link":null,"option_id":"Q-O1_B"},{"name":"Vay/rút vốn, giữ nhà","link":null,"option_id":"Q-O1_C"},{"name":"Đang cân nhắc bán","link":null,"option_id":"Q-O1_D"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R7">
+        <dmn:inputEntry id="_4D3413FB-88EC-4B7D-8CA9-F00E7BF66E0F">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_F87431A2-DBA1-4C64-99C5-01B671052F04">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_37CC3CB9-823F-47D4-BBB4-540E024FE976">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_70611225-0F3D-40AD-854D-0F782618F447">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2EC2A8DD-7D3B-4D3A-8C5D-5D7364EFC13E">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E2CD3C5D-CC32-463D-A872-69A15A65AF87">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_19DE1BC1-DBCB-4629-A29E-81C18CCA21DF">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_F562488F-9627-427C-935E-4915869176C0">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_719BEFC6-35FE-4129-B00D-F2338BE7B298">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_BF226279-4B8D-4D04-A4B7-C67EC2EB0856">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0369A556-6447-4028-ABA6-5ABC31066C46">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_99883F16-2CDE-42F9-8B1B-9BF140BAF8E8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_A87F7B5F-2677-4216-9AED-6CB97F9BC7FB">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_484424E1-63A4-42C4-8AF4-C441471687F2">
+          <dmn:text>"Q-O2"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_46945896-F1F5-4EDE-A996-613EF5E96D55">
+          <dmn:text>"Sau khi bán xong, bạn dự định thế nào?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_82F1FEF8-E838-4F37-82CF-B5F98D05E234">
+          <dmn:text>[{"name":"Mua nhà khác ngay","link":null,"option_id":"Q-O2_A"},{"name":"Thuê nhà tạm thời","link":null,"option_id":"Q-O2_B"},{"name":"Dùng vốn việc khác","link":null,"option_id":"Q-O2_C"},{"name":"Chưa có kế hoạch","link":null,"option_id":"Q-O2_D"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R8">
+        <dmn:inputEntry id="_CAD8049E-36DC-4383-9066-66613A825309">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_41424338-0E16-4F29-A38F-727844B2C24B">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_724F1ED7-1747-4B46-825A-1AA7931E4E38">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_33FFCAB6-AA60-4DFE-95C7-5498CA3B97FC">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_35308534-5839-4C16-B2E6-8AA117EB6979">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_9A066011-0E81-400A-936A-01BCE9D884FB">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_67D6C163-91C4-4499-8A79-7B03CF5F31E0">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0B94A730-8D83-4889-8A95-A10996F1A69A">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0A155DA5-B324-4BC3-B295-37DCCBC57142">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_08828758-CA5A-4284-BCD5-725A7B12EBB4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_188A3CBE-D73D-4F6A-96B8-ACB7A1C7BC0F">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1C3F2545-9D79-4067-BBD7-324D5FFEFD55">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DFDD757B-F3FB-4C54-BB9E-DA2147F88423">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_649C79AA-0FC9-4009-A77D-186F720F9B31">
+          <dmn:text>"Q-O3"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_78D7D830-3214-44B5-ACEC-343DFFD70900">
+          <dmn:text>"Bạn cần xử lý tài sản này trong khoảng thời gian nào?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_5C2B8241-25AE-467F-9CEC-FE5DAFCF459E">
+          <dmn:text>[{"name":"1–3 tháng","link":null,"option_id":"Q-O3_A"},{"name":"3–6 tháng","link":null,"option_id":"Q-O3_B"},{"name":"6–12 tháng","link":null,"option_id":"Q-O3_C"},{"name":"Chưa gấp","link":null,"option_id":"Q-O3_D"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_EC4EC261-AE52-4627-8F4E-F583A55EEE34">
+        <dmn:inputEntry id="_10ABD909-9E5B-4F0B-9E7C-F2FED1100BBB">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_397AC6CE-8F67-4B77-8176-058331E89B86">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DB77478D-8A67-4A00-AB3C-D074A4CE5CE7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5B518953-8C0B-4EA2-B99A-1A69AB475795">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_7475A1BA-5B21-4AFD-96CF-670AAAAB2EE2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_670338E7-8DD9-465C-AEFF-DA856A949A97">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_493A698D-0DF5-4A52-990A-F84B7CF4AB8F">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2FE813BF-F049-43D4-85EE-3C8618F54700">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_6752C8BC-5067-47D8-AB3F-753B66FCBF76">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_697AA87D-A7CA-499D-94EA-32AD04672CEE">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0CBD05C8-C095-4024-B25F-544BA8FDA834">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E1A1FAC3-BA9A-4E03-BCD2-A17ADC05ECD4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_BCFA6100-43E0-4811-BEBB-AF0DDA6D88E1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_3F7DE970-95FF-420E-8BB7-A4D94B209FE6">
+          <dmn:text>"Q-O4"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_A460DFA9-0C5F-45EE-9711-7D54FA4C7C4A">
+          <dmn:text>"Bạn đang cân nhắc bán bất động sản ở khu vực nào ạ? Mình có thể cập nhật giá giao dịch gần đây và xu hướng thị trường để mình tham khảo trước khi quyết định."</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_90780585-50DE-47EC-A99C-55E0CDF70E51">
+          <dmn:text/>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R9">
+        <dmn:inputEntry id="_9D7E52AA-0A5D-495B-B1A8-33C5A08347CB">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_B04781C6-4791-433C-99BB-24FEEBC1E651">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1DFF3AA5-ED10-4517-9D7B-60C907AC3FCA">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E6A8C446-DAD9-4E81-BA39-8C728186BA0D">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C9B67175-1CB1-4819-8B7A-A55BB932D825">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FC28C368-1DC7-48A5-8EFF-2BAC056C087D">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0EC1B935-CA78-41D9-B8BC-FF72D3C75670">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_6BCDBB00-6F10-4FED-AD20-FB34C34C14C4">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_45C3BAA7-891F-47B2-8D9B-DF187F1D7B34">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_B2494E34-085F-4C58-8071-5443ACF01AA5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_EB1D08C6-E7FB-4EAA-81D8-1A6A6EF2E8CC">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_78FDB864-FEB6-4CAC-AFAB-408CA691AE6E">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_56C7CBE3-4AFA-47D1-A3F6-3EAB62EC7AD8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_351225D2-C762-454B-B76D-CAC7F74851C0">
+          <dmn:text>"Q-T1"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_BE74F70C-8F9C-4E5C-9BD1-4E84ED0675D2">
+          <dmn:text>"Bạn đang tìm thuê để làm gì?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_A66F3223-CD1C-440F-82DE-EAC4EA1786CA">
+          <dmn:text>[{"name":"Ở để đi làm","link":null,"option_id":"Q-T1_A"},{"name":"Ở để đi học","link":null,"option_id":"Q-T1_B"},{"name":"Để cả gia đình sống","link":null,"option_id":"Q-T1_C"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R10">
+        <dmn:inputEntry id="_F8A43608-1C65-47D4-930F-7CECD3BF46CD">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2B6FF9E7-7C3D-4758-ADC2-CCC5EFE6868E">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_95562117-D23E-4272-8309-E18D9D6EA884">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C1BF2441-283F-4231-B635-FD632A2AA446">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_88FF4210-D1BB-4B60-8544-D014A1B3DABA">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_D98C332D-275E-4E84-8504-AAEA66F41036">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_80C516E9-05F1-4B0F-B636-3AC34478A862">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DC85BF8A-2D1F-45EA-B4AB-10479DA25573">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DB0AB44F-C118-4255-A26F-325891184EBB">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_239A06FA-105C-4E81-82F7-D821304FB93E">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_81C8EAC1-152E-4EE6-8A85-BA08B6B630DA">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_278CF9DA-4910-47E2-B631-24D73B6E51A9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_340E8799-79BD-4A12-9F76-E613FD32AE13">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_33407EEE-F0EF-4F14-8045-D304AD01471A">
+          <dmn:text>"Q-T2"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_BC6D5B3C-8311-462C-A98D-B688B148D768">
+          <dmn:text>"Bạn dự kiến thuê trong bao lâu?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_E71BF531-3861-40CC-80AC-3075097B95E5">
+          <dmn:text>[{"name":"Dưới 6 tháng","link":null,"option_id":"Q-T2_A"},{"name":"6–12 tháng","link":null,"option_id":"Q-T2_B"},{"name":"1–2 năm","link":null,"option_id":"Q-T2_C"},{"name":"Trên 2 năm","link":null,"option_id":"Q-T2_D"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R11">
+        <dmn:inputEntry id="_69BA583A-28E5-4445-80A2-0AAA31B20AAB">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_68513BA7-FC1B-4BE2-9CC0-E6277612C7E7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_6E5E10E8-1B0D-4AD9-A0DE-6D384CC6FD42">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_12A5EC21-7F81-4507-8690-F0BC5DB48708">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_004E2A4B-6995-4BD4-99AC-8647D4267F9D">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E5BA7EDD-283C-4C0F-B827-5530EE1CAFD7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_A0DFA4CA-CAE2-4621-A9AA-A910FCD7207C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_BFC5EF34-6534-4D47-AEDC-5F178984694C">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E635BEF3-F37D-4D7E-AD95-37C437F551FD">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_9B38CA4F-906C-4A04-9629-E57AAF5BC862">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_26B72C7B-2ED4-4B69-9413-59089C06B551">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FECC68EE-5F2A-4C95-84BE-FDC65B4CBBE2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_613AEE6C-FC6C-44AF-854F-87D38E64FA33">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_F59BB5B7-D44E-4A0F-82FB-CDEC79DE3119">
+          <dmn:text>"Q-T3"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_6615DC61-A4CF-484A-B733-A812CEB86CBC">
+          <dmn:text>"Bạn đang chuyển đến từ đâu?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_A063CA3C-1AE8-428D-802A-6C39429DF4D1">
+          <dmn:text>[{"name":"Trong cùng thành phố","link":null,"option_id":"Q-T3_A"},{"name":"Từ tỉnh khác","link":null,"option_id":"Q-T3_B"},{"name":"Từ nước ngoài","link":null,"option_id":"Q-T3_C"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_F79779BF-E7A3-472A-B2B2-DA16D9C6325C">
+        <dmn:inputEntry id="_719699BB-6923-4DEA-87FF-EF117BACD38B">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_D97B7E18-BA63-4547-9629-6E03CE1B5AF6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_B5314CE8-F727-46D7-B48B-8568FCF1A02C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_4D8FDD98-389B-43AE-9939-831D8BF78C47">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DEBCA0B1-A72A-4BAC-A45F-1FB1F765E139">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_89ACF299-E8AD-4E5D-88D0-39A855C9F5A8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_07DA0D90-C0C6-415F-94D8-ED9D56C46B9B">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_AF76005C-90F4-4DAA-B1DD-5772406A6B5E">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5D33A4E3-8688-426A-8B0F-B4AC8FC631AA">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5ADFCECD-FF1D-404F-B49C-4BF2F13FCCC1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_60C2EF93-7C81-41D5-90A0-CA2DAF1D43AB">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2B18FCAD-2D44-4EA4-A633-B69AF2C7338A">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_BE65EEEB-38EB-4BE9-9A57-52EE39A1199A">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_9CC6C8BB-28F1-4207-9D85-4C848FA7516F">
+          <dmn:text>"Q-T4"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_C4B209B9-A237-4893-B27E-AD8584996DC2">
+          <dmn:text>"Bạn đang tìm thuê loại hình bất động sản và khu vực nào ạ? Mình có thể gợi ý một số lựa chọn phù hợp kèm thông tin thị trường gần đây để mình dễ chọn hơn."</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_F3FD2CD1-4D9D-4C71-8518-48AF2C9B83FB">
+          <dmn:text/>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R12">
+        <dmn:inputEntry id="_F1355A64-2BBF-4C39-AE55-E453192B366A">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5FAF073F-560E-4A53-AD82-9B7AF39610E0">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_15692BD7-99D6-40C6-AA14-AC0DB897C0F1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_92ACACBD-9364-4887-86C2-21B7DC25FE18">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_542E4E65-9F44-4608-BFD1-1DF30CFAD15C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_826B1BC2-011B-4AD6-ADDA-67508650A35C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0E68080F-64FA-4127-A279-088F3F3FE8D0">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FEEFB2DD-B9A0-4FA1-9BFF-973C6B14A360">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_21F6AC6C-C331-4272-8C20-2CA32A8FF197">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_CF47DD60-6BD6-4B3C-82AA-35EEFD6E87C5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FF1666F3-132E-4562-B614-7BB1E2089C09">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5794106E-85D0-4C8D-AA21-8D0DFD0F9BE1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5129C855-4141-4205-88F2-F2A072A2DAA8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_F39CB9F8-BB3F-493C-8316-740E3EEFFBEB">
+          <dmn:text>"Q-B1"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_AD5AE08F-6508-4883-94F7-06AE039D7705">
+          <dmn:text>"Bạn mua BĐS này chủ yếu để làm gì?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_69071939-0DA6-46BB-B94B-A63D795E1E58">
+          <dmn:text>[{"name":"An cư lâu dài","link":null,"option_id":"Q-B1_A"},{"name":"Thu nhập thụ động","link":null,"option_id":"Q-B1_B"},{"name":"Cải tạo để bán lại","link":null,"option_id":"Q-B1_C"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R13">
+        <dmn:inputEntry id="_C1753318-60A8-44EC-9F2F-E4A68D0B0C99">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_06223E16-4985-4036-BA26-4567E50BE865">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_F523F6AD-40D5-4D3F-BE60-DD7C5527B89D">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_9628D0C9-A4E2-44B8-9024-CAA030B2C858">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_F34E9766-4CA2-41D7-AB23-4B1550387671">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_DAB2D813-05CE-4BCB-A609-E4D61426E485">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_27CAA731-05F9-4F6E-8135-EC8EA461A294">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_BEDD24AF-65A0-4085-A69B-647620402061">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_827B31AF-DAB9-4368-94D3-38DC43583A36">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2286838D-C238-41A6-B2A0-39EE9DEEA5D6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_4C4975C2-11FD-4FE7-9FA7-72C6B699B62D">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_CEC7B511-27E1-4F69-81BC-477AF9E2A28A">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_B1761262-3B99-4264-AE86-3C23E0847B6C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_BF85BF24-DBB9-4AA4-954D-A936E45BF59C">
+          <dmn:text>"Q-B2"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_5428BBBB-8C6B-4730-85FA-E899E550E06F">
+          <dmn:text>"Sau khi mua, bạn kỳ vọng điều gì nhất?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_D6374497-CB0D-4690-B6CC-3F37EBFA1414">
+          <dmn:text>[{"name":"Dòng tiền ổn định","link":null,"option_id":"Q-B2_A"},{"name":"Chốt lãi nhanh","link":null,"option_id":"Q-B2_B"},{"name":"Đầu tư dài hạn","link":null,"option_id":"Q-B2_C"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R14">
+        <dmn:inputEntry id="_821FB127-8FBC-4937-94D7-4B9CB84FDF15">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5A1C5001-517C-4C77-A0F1-42FBC5300E96">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_53E9D7FD-74AB-4681-8688-4CBEA40F08E8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_485E390B-BA34-43C5-A550-69A7C1816E22">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_645D9EC3-1EA3-4FF1-8064-7A2C8F956CE0">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_CE69873C-56BB-4CD4-93FE-EA1CDC0B28D1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_D953E738-B0FB-49DC-BB48-F395B5B171F2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_575546B8-F376-47FE-A831-09DA4F37D5CA">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_AC327951-1C6B-45BC-ABF3-CE6CD1F40FC7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E1AF4197-1E6C-4FEC-A626-6191F91E4AEB">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0281FA36-8168-4A3E-8B48-D9643499C039">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_61264A5E-2EF5-41EE-879C-30AE64C15F22">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_951B3F93-9037-4D14-84DD-E0607C691270">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_05151320-FD42-4C68-830A-1A26FAD67F6A">
+          <dmn:text>"Q-B3"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_81B002A0-2696-4062-982D-44835C3F4CB0">
+          <dmn:text>"Bạn có sẵn sàng mua BĐS cần sửa chữa, cải tạo không?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_C60AC61B-CC58-4EB2-9E3C-0DF4BC2E655F">
+          <dmn:text>[{"name":"Có, nếu pháp lý rõ","link":null,"option_id":"Q-B3_A"},{"name":"Không","link":null,"option_id":"Q-B3_B"},{"name":"Tuỳ tài sản","link":null,"option_id":"Q-B3_C"}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_F3665967-7921-4245-93BB-97AA7BC8933B">
+        <dmn:inputEntry id="_BB2C593F-5696-43B1-846E-96F81B9731DB">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_14BC1642-DB9A-43F5-9BAF-1917057FBCE8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C384DCD5-69E0-462F-82A4-569EAF2A2637">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_9C1BF01C-DDB0-44D3-9052-79521B3D86FD">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_B7F79E6D-0562-4F22-89BA-863AF92D3DE5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_CBDFC7DA-B268-45A2-BE40-45BAF9920009">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_9373627C-EA27-4DF7-81E8-EABAA6A4FE39">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_BA2E9A28-D296-4840-AB85-AFE5F25E4505">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_4B33033A-1DE1-4607-B8FD-BA1707AEDC48">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_8786AF54-5CF7-4C42-B3DE-940BC95BB4C7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_585C5294-2387-4D42-8263-32A2BC52BC1A">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_9E216701-8B7D-44B6-940E-ACC866B7534E">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_947F8CBD-41BB-4A7D-9FE5-B46973369BE4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_823FED0B-7F49-44E9-AB4E-6EAC9E416EC7">
+          <dmn:text>"Q-B4"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_A4235FCB-4B30-4E06-86B8-78DE178FDBAC">
+          <dmn:text>"Bạn đang tìm mua để ở hay đầu tư, và quan tâm khu vực nào ạ? Mình có thể gửi thêm thông tin dự án, bất động sản phù hợp cùng xu hướng thị trường để bạn tham khảo."</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_7A6510AF-B031-4591-853E-523020D62BAC">
+          <dmn:text/>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_DTO_R5">
+        <dmn:inputEntry id="_F5186320-7637-4422-9F64-D1FE2FA12FD7">
+          <dmn:text>"NONE"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_D59C007D-E776-410B-A0F4-C28F827AF543">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_057E6CB9-4474-4411-8EED-079E52497C5A">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_19172E63-09F9-471D-A2B6-EFF9137CF17E">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_CCE130F1-E92A-4A13-A930-7D65BE2F68E1">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_8ABDD0AB-1105-419E-8A59-84D301D788B0">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C1C03D54-1DDD-40D8-B812-55B0A12D35C8">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C47F10EF-D450-4237-8FD1-95551F852994">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C1E7B0FE-3A7E-422C-B6A8-66B750E8B977">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_25DF9F97-ED90-440A-BF82-E305B45666FB">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5CDBB00D-8C6F-4F7B-97EB-4A8BE6AC170A">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_BC92A5A5-4618-4460-9F1A-BBE58ADCB441">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_504047F6-036F-4372-8F98-EA418EB6CE9D">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_AD6BFAF9-E9B7-4C6D-90E7-42E810DAC781">
+          <dmn:text>"Q1"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_D9B470CB-B744-4B99-A713-50181A183054">
+          <dmn:text>"Bạn đang cần hỗ trợ về bất động sản theo hướng nào?"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_B0BC2921-8346-4CE2-BDDF-E8302787A091">
+          <dmn:text>[{"name": "Cho thuê", "link": null}, {"name":"Bán/xử lý tài sản", "link": null}, {"name": "Tìm thuê", "link": null}, {"name": "Tìm mua", "link": null}]</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_53BF00BC-4418-41A1-92A5-5C61D2D8465C">
+        <dmn:inputEntry id="_DBD32673-98A1-4460-8AD9-770F8AE19A83">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_039E79C6-252A-4317-8085-E65FB37832E7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_D389E36C-1AC2-462B-AD3F-487AEE2D3A63">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0D1C14A7-0273-4E21-87D8-88C0EA864E01">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5F6178DC-AAF8-4DAE-AD1E-A06CD42BC2E1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1FF28F3C-918E-4A1C-A72B-87A2EDB8E957">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_49C890C0-6D2A-4DA5-9257-6EE69F01B8A6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_06CBD2CF-8B5D-4A53-BDF0-527B39F8DFD6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FF3ED102-AD63-4B0C-BAEB-279D46CA7CEC">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_210B59F5-B31C-450F-8AAE-88DE7A58A7F7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_8E37FBB3-BFBD-4F9E-A231-D5B3DC25C6FF">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1B0EAF0F-D21A-4D41-8464-A157805005B7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_3015FFE2-65D0-47CA-BE8E-6B3D9D43FE53">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_20B2DF9B-2673-422B-B3FD-000E227D43F5">
+          <dmn:text>"Q-default"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_C0331951-E29E-4101-8C2A-57DCBC463BE0">
+          <dmn:text>"Bạn có đang quan tâm về các sản phẩm của Smartland không? Mình sẽ tư vấn chi tiết cho bạn nhé!"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_2F520A75-4451-49E5-B895-770725230B78">
+          <dmn:text/>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+  <dmn:inputData id="_IN_RESOLVED_MAIN_SEGMENT" name="resolved_main_segment">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_RESOLVED_MAIN_SEGMENT" name="resolved_main_segment" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_LANDLORD_PROPERTY_COUNT" name="has_landlord_property_count">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_LANDLORD_PROPERTY_COUNT" name="has_landlord_property_count" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_LANDLORD_MANAGEMENT_MODE" name="has_landlord_management_mode">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_LANDLORD_MANAGEMENT_MODE" name="has_landlord_management_mode" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_LANDLORD_RENTAL_GOAL" name="has_landlord_rental_goal">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_LANDLORD_RENTAL_GOAL" name="has_landlord_rental_goal" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_OWNER_DISPOSAL_INTENT" name="has_owner_disposal_intent">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_OWNER_DISPOSAL_INTENT" name="has_owner_disposal_intent" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_OWNER_POST_SALE_PLAN" name="has_owner_post_sale_plan">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_OWNER_POST_SALE_PLAN" name="has_owner_post_sale_plan" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_OWNER_DISPOSAL_TIMELINE" name="has_owner_disposal_timeline">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_OWNER_DISPOSAL_TIMELINE" name="has_owner_disposal_timeline" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_TENANT_RENTAL_PURPOSE" name="has_tenant_rental_purpose">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_TENANT_RENTAL_PURPOSE" name="has_tenant_rental_purpose" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_TENANT_LEASE_DURATION" name="has_tenant_lease_duration">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_TENANT_LEASE_DURATION" name="has_tenant_lease_duration" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_TENANT_RELOCATION_ORIGIN" name="has_tenant_relocation_origin">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_TENANT_RELOCATION_ORIGIN" name="has_tenant_relocation_origin" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_BUYER_PURCHASE_PURPOSE" name="has_buyer_purchase_purpose">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_BUYER_PURCHASE_PURPOSE" name="has_buyer_purchase_purpose" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_BUYER_POST_PURCHASE_EXPECTATION" name="has_buyer_post_purchase_expectation">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_BUYER_POST_PURCHASE_EXPECTATION" name="has_buyer_post_purchase_expectation" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_HAS_BUYER_RENOVATION_READINESS" name="has_buyer_renovation_readiness">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_HAS_BUYER_RENOVATION_READINESS" name="has_buyer_renovation_readiness" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_FBBD7A8F-3A35-45F4-AF63-BA3915386B86" name="DRG">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_DT_OUTPUT">
+            <kie:width>50</kie:width>
+            <kie:width>189</kie:width>
+            <kie:width>154</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>104</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>390</kie:width>
+            <kie:width>366</kie:width>
+            <kie:width>100</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="dmnshape-drg-_DEC_OUTPUT" dmnElementRef="_DEC_OUTPUT" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1100" y="50" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_RESOLVED_MAIN_SEGMENT" dmnElementRef="_IN_RESOLVED_MAIN_SEGMENT" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="50" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_LANDLORD_PROPERTY_COUNT" dmnElementRef="_IN_HAS_LANDLORD_PROPERTY_COUNT" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="225" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_LANDLORD_MANAGEMENT_MODE" dmnElementRef="_IN_HAS_LANDLORD_MANAGEMENT_MODE" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="400" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_LANDLORD_RENTAL_GOAL" dmnElementRef="_IN_HAS_LANDLORD_RENTAL_GOAL" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="575" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_OWNER_DISPOSAL_INTENT" dmnElementRef="_IN_HAS_OWNER_DISPOSAL_INTENT" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="750" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_OWNER_POST_SALE_PLAN" dmnElementRef="_IN_HAS_OWNER_POST_SALE_PLAN" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="925" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_OWNER_DISPOSAL_TIMELINE" dmnElementRef="_IN_HAS_OWNER_DISPOSAL_TIMELINE" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1100" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_TENANT_RENTAL_PURPOSE" dmnElementRef="_IN_HAS_TENANT_RENTAL_PURPOSE" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1275" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_TENANT_LEASE_DURATION" dmnElementRef="_IN_HAS_TENANT_LEASE_DURATION" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1450" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_TENANT_RELOCATION_ORIGIN" dmnElementRef="_IN_HAS_TENANT_RELOCATION_ORIGIN" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1625" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_BUYER_PURCHASE_PURPOSE" dmnElementRef="_IN_HAS_BUYER_PURCHASE_PURPOSE" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1800" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_BUYER_POST_PURCHASE_EXPECTATION" dmnElementRef="_IN_HAS_BUYER_POST_PURCHASE_EXPECTATION" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1975" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_HAS_BUYER_RENOVATION_READINESS" dmnElementRef="_IN_HAS_BUYER_RENOVATION_READINESS" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="2150" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="dmnedge-drg-_IR_RESOLVED_MAIN_SEGMENT" dmnElementRef="_IR_RESOLVED_MAIN_SEGMENT">
+        <di:waypoint x="100" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_95E11456-4151-4E2F-AF95-A2EABFE94920" dmnElementRef="_95E11456-4151-4E2F-AF95-A2EABFE94920">
+        <di:waypoint x="275" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_83D3BDED-49DD-4FA0-BACE-B85B8CE084E2" dmnElementRef="_83D3BDED-49DD-4FA0-BACE-B85B8CE084E2">
+        <di:waypoint x="450" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_2F1BD315-C221-448E-945E-6F51D96842C3" dmnElementRef="_2F1BD315-C221-448E-945E-6F51D96842C3">
+        <di:waypoint x="625" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_DE7EFB52-4FAE-4D99-95FD-ED0798965F35" dmnElementRef="_DE7EFB52-4FAE-4D99-95FD-ED0798965F35">
+        <di:waypoint x="800" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_4A32E085-3DF5-47C3-837C-C495ABBE7854" dmnElementRef="_4A32E085-3DF5-47C3-837C-C495ABBE7854">
+        <di:waypoint x="975" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_3A972274-61D1-4014-82BB-38DA1A6F3744" dmnElementRef="_3A972274-61D1-4014-82BB-38DA1A6F3744">
+        <di:waypoint x="1150" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_5B878193-80E8-4119-90AB-CE6A2ADCAF3D" dmnElementRef="_5B878193-80E8-4119-90AB-CE6A2ADCAF3D">
+        <di:waypoint x="1325" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_9941A977-4907-4906-824A-9E661D486593" dmnElementRef="_9941A977-4907-4906-824A-9E661D486593">
+        <di:waypoint x="1500" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_7D33C1B0-7A1B-48D8-9217-3833CAEA9DC4" dmnElementRef="_7D33C1B0-7A1B-48D8-9217-3833CAEA9DC4">
+        <di:waypoint x="1675" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_727B43A1-4B95-48B1-B729-FBBCC5B831C2" dmnElementRef="_727B43A1-4B95-48B1-B729-FBBCC5B831C2">
+        <di:waypoint x="1850" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_B5029FB1-9889-4FCC-BAC0-EB3E48BED5F5" dmnElementRef="_B5029FB1-9889-4FCC-BAC0-EB3E48BED5F5">
+        <di:waypoint x="2025" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_CB2C4B0E-F2AF-43A4-B58D-40276C338314" dmnElementRef="_CB2C4B0E-F2AF-43A4-B58D-40276C338314">
+        <di:waypoint x="2200" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</dmn:definitions>

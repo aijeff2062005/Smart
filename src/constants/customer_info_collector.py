@@ -1,0 +1,6 @@
+CUSTOMER_INFO_COLLECTOR_MODEL_NAME = "customer_info_collector_agent"
+CUSTOMER_INFO_COLLECTOR_AGENT_APP_NAME = "customer_info_collector_agent"
+SEGMENT_SIGNAL_DETECTOR_MODEL_NAME = "segment_signal_detector"
+
+CUSTOMER_INFO_EXTRACTION_RESULT_STATE_KEY = "customer_info_extraction_result"
+SEGMENT_SIGNAL_DETECTION_RESULT_STATE_KEY = "segment_signal_detection_result"

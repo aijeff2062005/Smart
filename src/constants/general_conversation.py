@@ -1,0 +1,3 @@
+GENERAL_CONVERSATION_MODEL_NAME = "general_conversation_agent"
+GENERAL_CONVERSATION_AGENT_APP_NAME = "general_conversation_agent"
+GENERAL_CONVERSATION_RESPONSE_STATE_KEY = "general_conversation_response"

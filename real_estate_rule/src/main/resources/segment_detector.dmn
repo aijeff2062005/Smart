@@ -1,0 +1,2332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmn:definitions xmlns:dmn="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns="https://kie.apache.org/dmn/segment_detector" xmlns:feel="http://www.omg.org/spec/DMN/20180521/FEEL/" xmlns:kie="http://www.drools.org/kie/dmn/1.2" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="_SEGMENT_DETECTOR_DEF" name="segment_detector" typeLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/" namespace="https://kie.apache.org/dmn/segment_detector">
+  <dmn:extensionElements/>
+  <dmn:itemDefinition id="_SEGMENT_OUTPUT" name="SegmentOutput" isCollection="false">
+    <dmn:itemComponent id="_SEGMENT_MAIN" name="main_segment" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+    <dmn:itemComponent id="_SEGMENT_SUB" name="sub_segment" isCollection="false">
+      <dmn:typeRef>string</dmn:typeRef>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:decision id="_DECISION_OUTPUT" name="output">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_OUTPUT" name="output" typeRef="SegmentOutput"/>
+    <dmn:informationRequirement id="_073E3AD9-F2C8-46B0-9188-D0F019BDFB3F">
+      <dmn:requiredInput href="#_IN_purpose"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_A09985AE-1261-4BD2-96A9-329C4B08BC2C">
+      <dmn:requiredInput href="#_IN_landlord_property_count"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_506A2269-62F7-4267-97A9-8D6A4C2CBA72">
+      <dmn:requiredInput href="#_IN_landlord_management_mode"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_E1026573-1660-459A-9B3A-1579CF09F5ED">
+      <dmn:requiredInput href="#_IN_landlord_rental_goal"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_6FA9CF55-8C3C-4C60-B6D2-966BF0478DB4">
+      <dmn:requiredInput href="#_IN_owner_disposal_intent"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_9B201F0D-F93F-45C3-B9BD-A5A077938271">
+      <dmn:requiredInput href="#_IN_owner_post_sale_plan"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_095E3C13-A00F-4A11-967D-65E2C3415AB2">
+      <dmn:requiredInput href="#_IN_owner_disposal_timeline"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_B33B95E4-7C78-4615-9D9B-333534CAB19B">
+      <dmn:requiredInput href="#_IN_tenant_rental_purpose"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_C836B323-293F-4951-88E0-B31AE39802EE">
+      <dmn:requiredInput href="#_IN_tenant_lease_duration"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_F359ED54-BC5C-4B83-9BB9-C28B4CD4395F">
+      <dmn:requiredInput href="#_IN_tenant_relocation_origin"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_5772B087-CF87-4CC2-AF06-6C330C3C11D1">
+      <dmn:requiredInput href="#_IN_buyer_purchase_purpose"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_D42A0471-6F51-48BD-8F05-017ACE43D029">
+      <dmn:requiredInput href="#_IN_buyer_post_purchase_expectation"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_8893DF23-EDC8-4AB3-B198-E44EA32E85E4">
+      <dmn:requiredInput href="#_IN_buyer_renovation_readiness"/>
+    </dmn:informationRequirement>
+    <dmn:decisionTable id="_DT_SEGMENT_OUTPUT" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
+      <dmn:input id="_I_purpose">
+        <dmn:inputExpression id="_IE_purpose" typeRef="string">
+          <dmn:text>purpose</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_landlord_property_count">
+        <dmn:inputExpression id="_IE_landlord_property_count" typeRef="string">
+          <dmn:text>landlord_property_count</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_landlord_management_mode">
+        <dmn:inputExpression id="_IE_landlord_management_mode" typeRef="string">
+          <dmn:text>landlord_management_mode</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_landlord_rental_goal">
+        <dmn:inputExpression id="_IE_landlord_rental_goal" typeRef="string">
+          <dmn:text>landlord_rental_goal</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_owner_disposal_intent">
+        <dmn:inputExpression id="_IE_owner_disposal_intent" typeRef="string">
+          <dmn:text>owner_disposal_intent</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_owner_post_sale_plan">
+        <dmn:inputExpression id="_IE_owner_post_sale_plan" typeRef="string">
+          <dmn:text>owner_post_sale_plan</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_owner_disposal_timeline">
+        <dmn:inputExpression id="_IE_owner_disposal_timeline" typeRef="string">
+          <dmn:text>owner_disposal_timeline</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_tenant_rental_purpose">
+        <dmn:inputExpression id="_IE_tenant_rental_purpose" typeRef="string">
+          <dmn:text>tenant_rental_purpose</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_tenant_lease_duration">
+        <dmn:inputExpression id="_IE_tenant_lease_duration" typeRef="string">
+          <dmn:text>tenant_lease_duration</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_tenant_relocation_origin">
+        <dmn:inputExpression id="_IE_tenant_relocation_origin" typeRef="string">
+          <dmn:text>tenant_relocation_origin</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_buyer_purchase_purpose">
+        <dmn:inputExpression id="_IE_buyer_purchase_purpose" typeRef="string">
+          <dmn:text>buyer_purchase_purpose</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_buyer_post_purchase_expectation">
+        <dmn:inputExpression id="_IE_buyer_post_purchase_expectation" typeRef="string">
+          <dmn:text>buyer_post_purchase_expectation</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_I_buyer_renovation_readiness">
+        <dmn:inputExpression id="_IE_buyer_renovation_readiness" typeRef="string">
+          <dmn:text>buyer_renovation_readiness</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:output id="_O_main_segment" name="main_segment" typeRef="string"/>
+      <dmn:output id="_O_sub_segment" name="sub_segment" typeRef="string"/>
+      <dmn:annotation name=""/>
+      <dmn:rule id="_R_LANDLORD_GOAL_INSTITUTIONAL">
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I3">
+          <dmn:text>"INSTITUTIONAL_STRATEGY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_GOAL_INSTITUTIONAL_O1">
+          <dmn:text>"Institution"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_GOAL_PORTFOLIO">
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I3">
+          <dmn:text>"PORTFOLIO_CASHFLOW"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_GOAL_PORTFOLIO_O1">
+          <dmn:text>"Company Wrapper"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_GOAL_SUPPLEMENTAL">
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I3">
+          <dmn:text>"SUPPLEMENTAL_INCOME"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_GOAL_SUPPLEMENTAL_O1">
+          <dmn:text>"Private"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_GOAL_HOLD">
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I3">
+          <dmn:text>"HOLD_FOR_APPRECIATION"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_GOAL_HOLD_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_GOAL_HOLD_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_GOAL_HOLD_O1">
+          <dmn:text>"Private"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_MANAGEMENT_IN_HOUSE">
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I2">
+          <dmn:text>"IN_HOUSE_TEAM"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_MANAGEMENT_IN_HOUSE_O1">
+          <dmn:text>"Institution"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_MANAGEMENT_OPERATOR">
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I2">
+          <dmn:text>"PROFESSIONAL_OPERATOR"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_MANAGEMENT_OPERATOR_O1">
+          <dmn:text>"Company Wrapper"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_MANAGEMENT_PRIVATE">
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I2">
+          <dmn:text>"SELF_MANAGED", "BROKER_ASSISTED"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_MANAGEMENT_PRIVATE_O1">
+          <dmn:text>"Private"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_PROPERTY_INSTITUTIONAL">
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I1">
+          <dmn:text>"MORE_THAN_TWENTY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_PROPERTY_INSTITUTIONAL_O1">
+          <dmn:text>"Institution"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_PROPERTY_COMPANY">
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I1">
+          <dmn:text>"SIX_TO_TWENTY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_COMPANY_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_PROPERTY_COMPANY_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_PROPERTY_COMPANY_O1">
+          <dmn:text>"Company Wrapper"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_PROPERTY_PRIVATE">
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I1">
+          <dmn:text>"ONE", "TWO_TO_FIVE"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_PROPERTY_PRIVATE_O1">
+          <dmn:text>"Private"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_LANDLORD_UNKNOWN">
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I0">
+          <dmn:text>"RENT_OUT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_LANDLORD_UNKNOWN_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_UNKNOWN_O0">
+          <dmn:text>"LANDLORD"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_LANDLORD_UNKNOWN_O1">
+          <dmn:text>"UNKNOWN"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_OWNER_CASH_RELEASE">
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I0">
+          <dmn:text>"SELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I4">
+          <dmn:text>"CASH_RELEASE"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_CASH_RELEASE_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_OWNER_CASH_RELEASE_O0">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_OWNER_CASH_RELEASE_O1">
+          <dmn:text>"Cash Release"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_OWNER_KEEP">
+        <dmn:inputEntry id="_R_OWNER_KEEP_I0">
+          <dmn:text>"SELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I4">
+          <dmn:text>"KEEP_UNDECIDED"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_KEEP_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_OWNER_KEEP_O0">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_OWNER_KEEP_O1">
+          <dmn:text>"Keep"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_OWNER_POST_SALE_SALES">
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I0">
+          <dmn:text>"SELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I5">
+          <dmn:text>"BUY_NEXT_HOME"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_SALES_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_OWNER_POST_SALE_SALES_O0">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_OWNER_POST_SALE_SALES_O1">
+          <dmn:text>"Sales"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_OWNER_POST_SALE_EXIT">
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I0">
+          <dmn:text>"SELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I5">
+          <dmn:text>"RENT_TEMPORARILY", "USE_CAPITAL_OTHER", "NO_CLEAR_PLAN"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_POST_SALE_EXIT_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_OWNER_POST_SALE_EXIT_O0">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_OWNER_POST_SALE_EXIT_O1">
+          <dmn:text>"Exit"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_OWNER_INTENT_SALES">
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I0">
+          <dmn:text>"SELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I4">
+          <dmn:text>"MOVE_HOME"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_SALES_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_OWNER_INTENT_SALES_O0">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_OWNER_INTENT_SALES_O1">
+          <dmn:text>"Sales"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_OWNER_INTENT_EXIT">
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I0">
+          <dmn:text>"SELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I4">
+          <dmn:text>"EXIT_MARKET"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_INTENT_EXIT_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_OWNER_INTENT_EXIT_O0">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_OWNER_INTENT_EXIT_O1">
+          <dmn:text>"Exit"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_OWNER_UNKNOWN">
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I0">
+          <dmn:text>"SELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_OWNER_UNKNOWN_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_OWNER_UNKNOWN_O0">
+          <dmn:text>"OWNER_OCCUPIED"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_OWNER_UNKNOWN_O1">
+          <dmn:text>"UNKNOWN"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_TENANT_ORIGIN_INTERNATIONAL">
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I0">
+          <dmn:text>"RENT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I9">
+          <dmn:text>"INTERNATIONAL_OR_FOREIGNER"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_O0">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_TENANT_ORIGIN_INTERNATIONAL_O1">
+          <dmn:text>"Long-term Expat Families"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_TENANT_PURPOSE_STUDY">
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I0">
+          <dmn:text>"RENT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I7">
+          <dmn:text>"STUDY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_STUDY_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_TENANT_PURPOSE_STUDY_O0">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_TENANT_PURPOSE_STUDY_O1">
+          <dmn:text>"International Students"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_TENANT_PURPOSE_FAMILY">
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I0">
+          <dmn:text>"RENT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I7">
+          <dmn:text>"FAMILY_WITH_CHILDREN"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_FAMILY_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_TENANT_PURPOSE_FAMILY_O0">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_TENANT_PURPOSE_FAMILY_O1">
+          <dmn:text>"Long-term Expat Families"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_TENANT_PURPOSE_WORK">
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I0">
+          <dmn:text>"RENT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I7">
+          <dmn:text>"WORK_SINGLE_OR_SHARED"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_PURPOSE_WORK_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_TENANT_PURPOSE_WORK_O0">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_TENANT_PURPOSE_WORK_O1">
+          <dmn:text>"Young Professionals"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_TENANT_LEASE_UNDER_6M">
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I0">
+          <dmn:text>"RENT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I8">
+          <dmn:text>"UNDER_6M"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_UNDER_6M_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_TENANT_LEASE_UNDER_6M_O0">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_TENANT_LEASE_UNDER_6M_O1">
+          <dmn:text>"International Students"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_TENANT_LEASE_OVER_2Y">
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I0">
+          <dmn:text>"RENT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I8">
+          <dmn:text>"OVER_TWO_YEARS"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_OVER_2Y_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_TENANT_LEASE_OVER_2Y_O0">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_TENANT_LEASE_OVER_2Y_O1">
+          <dmn:text>"Long-term Expat Families"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_TENANT_LEASE_FALLBACK">
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I0">
+          <dmn:text>"RENT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I8">
+          <dmn:text>"SIX_TO_TWELVE_MONTHS", "ONE_TO_TWO_YEARS"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_LEASE_FALLBACK_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_TENANT_LEASE_FALLBACK_O0">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_TENANT_LEASE_FALLBACK_O1">
+          <dmn:text>"Young Professionals"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_TENANT_UNKNOWN">
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I0">
+          <dmn:text>"RENT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_TENANT_UNKNOWN_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_TENANT_UNKNOWN_O0">
+          <dmn:text>"TENANT"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_TENANT_UNKNOWN_O1">
+          <dmn:text>"UNKNOWN"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_PINBALL">
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I10">
+          <dmn:text>"RENOVATE_RESELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I11">
+          <dmn:text>"QUICK_RENOVATION_PROFIT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_I12">
+          <dmn:text>"READY_IF_GOOD_DEAL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_PINBALL_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_PINBALL_O1">
+          <dmn:text>"Pinball/BTS"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_PINBALL_EXPECTATION">
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I11">
+          <dmn:text>"QUICK_RENOVATION_PROFIT"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_EXPECTATION_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_PINBALL_EXPECTATION_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_PINBALL_EXPECTATION_O1">
+          <dmn:text>"Pinball/BTS"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_PINBALL_PURPOSE">
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I10">
+          <dmn:text>"RENOVATE_RESELL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_PURPOSE_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_PINBALL_PURPOSE_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_PINBALL_PURPOSE_O1">
+          <dmn:text>"Pinball/BTS"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_AGNOSTIC">
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I10">
+          <dmn:text>"RENTAL_CASHFLOW"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I11">
+          <dmn:text>"STABLE_RENTAL_INCOME", "LONG_TERM_APPRECIATION"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_I12">
+          <dmn:text>"UNSURE"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_AGNOSTIC_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_AGNOSTIC_O1">
+          <dmn:text>"Agnostic/BTL"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_AGNOSTIC_EXPECTATION">
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I11">
+          <dmn:text>"STABLE_RENTAL_INCOME", "LONG_TERM_APPRECIATION"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_AGNOSTIC_EXPECTATION_O1">
+          <dmn:text>"Agnostic/BTL"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_AGNOSTIC_PURPOSE">
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I10">
+          <dmn:text>"RENTAL_CASHFLOW"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_AGNOSTIC_PURPOSE_O1">
+          <dmn:text>"Agnostic/BTL"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_BUY_TO_STAY">
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I10">
+          <dmn:text>"LIVE_LONG_TERM"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_I12">
+          <dmn:text>"NOT_READY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_BUY_TO_STAY_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_BUY_TO_STAY_O1">
+          <dmn:text>"Buy-to-Stay"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_BUY_TO_STAY_PURPOSE">
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I10">
+          <dmn:text>"LIVE_LONG_TERM"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_BUY_TO_STAY_PURPOSE_O1">
+          <dmn:text>"Buy-to-Stay"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_PINBALL_READINESS">
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_PINBALL_READINESS_I12">
+          <dmn:text>"READY_IF_GOOD_DEAL"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_PINBALL_READINESS_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_PINBALL_READINESS_O1">
+          <dmn:text>"Pinball/BTS"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_AGNOSTIC_READINESS">
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_AGNOSTIC_READINESS_I12">
+          <dmn:text>"UNSURE"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_AGNOSTIC_READINESS_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_AGNOSTIC_READINESS_O1">
+          <dmn:text>"Agnostic/BTL"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_BUY_TO_STAY_READINESS">
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_I12">
+          <dmn:text>"NOT_READY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_BUY_TO_STAY_READINESS_O1">
+          <dmn:text>"Buy-to-Stay"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_BUYER_UNKNOWN">
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I0">
+          <dmn:text>"BUY"</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_BUYER_UNKNOWN_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_BUYER_UNKNOWN_O0">
+          <dmn:text>"BUYER"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_BUYER_UNKNOWN_O1">
+          <dmn:text>"UNKNOWN"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_R_DEFAULT">
+        <dmn:inputEntry id="_R_DEFAULT_I0">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I1">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I7">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I8">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I9">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I10">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I11">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_R_DEFAULT_I12">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_R_DEFAULT_O0">
+          <dmn:text>"NONE"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:outputEntry id="_R_DEFAULT_O1">
+          <dmn:text>"UNKNOWN"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+  <dmn:inputData id="_IN_purpose" name="purpose">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_purpose" name="purpose" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_landlord_property_count" name="landlord_property_count">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_landlord_property_count" name="landlord_property_count" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_landlord_management_mode" name="landlord_management_mode">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_landlord_management_mode" name="landlord_management_mode" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_landlord_rental_goal" name="landlord_rental_goal">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_landlord_rental_goal" name="landlord_rental_goal" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_owner_disposal_intent" name="owner_disposal_intent">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_owner_disposal_intent" name="owner_disposal_intent" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_owner_post_sale_plan" name="owner_post_sale_plan">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_owner_post_sale_plan" name="owner_post_sale_plan" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_owner_disposal_timeline" name="owner_disposal_timeline">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_owner_disposal_timeline" name="owner_disposal_timeline" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_tenant_rental_purpose" name="tenant_rental_purpose">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_tenant_rental_purpose" name="tenant_rental_purpose" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_tenant_lease_duration" name="tenant_lease_duration">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_tenant_lease_duration" name="tenant_lease_duration" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_tenant_relocation_origin" name="tenant_relocation_origin">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_tenant_relocation_origin" name="tenant_relocation_origin" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_buyer_purchase_purpose" name="buyer_purchase_purpose">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_buyer_purchase_purpose" name="buyer_purchase_purpose" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_buyer_post_purchase_expectation" name="buyer_post_purchase_expectation">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_buyer_post_purchase_expectation" name="buyer_post_purchase_expectation" typeRef="string"/>
+  </dmn:inputData>
+  <dmn:inputData id="_IN_buyer_renovation_readiness" name="buyer_renovation_readiness">
+    <dmn:extensionElements/>
+    <dmn:variable id="_V_buyer_renovation_readiness" name="buyer_renovation_readiness" typeRef="string"/>
+  </dmn:inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_D7BEBD93-A99D-4981-B96E-C66A57153294" name="DRG">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_DT_SEGMENT_OUTPUT">
+            <kie:width>50</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>195</kie:width>
+            <kie:width>176</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="dmnshape-drg-_DECISION_OUTPUT" dmnElementRef="_DECISION_OUTPUT" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1100" y="50" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_purpose" dmnElementRef="_IN_purpose" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="50" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_landlord_property_count" dmnElementRef="_IN_landlord_property_count" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="225" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_landlord_management_mode" dmnElementRef="_IN_landlord_management_mode" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="400" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_landlord_rental_goal" dmnElementRef="_IN_landlord_rental_goal" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="575" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_owner_disposal_intent" dmnElementRef="_IN_owner_disposal_intent" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="750" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_owner_post_sale_plan" dmnElementRef="_IN_owner_post_sale_plan" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="925" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_owner_disposal_timeline" dmnElementRef="_IN_owner_disposal_timeline" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1100" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_tenant_rental_purpose" dmnElementRef="_IN_tenant_rental_purpose" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1275" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_tenant_lease_duration" dmnElementRef="_IN_tenant_lease_duration" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1450" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_tenant_relocation_origin" dmnElementRef="_IN_tenant_relocation_origin" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1625" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_buyer_purchase_purpose" dmnElementRef="_IN_buyer_purchase_purpose" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1800" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_buyer_post_purchase_expectation" dmnElementRef="_IN_buyer_post_purchase_expectation" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1975" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_IN_buyer_renovation_readiness" dmnElementRef="_IN_buyer_renovation_readiness" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="2150" y="225" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="dmnedge-drg-_073E3AD9-F2C8-46B0-9188-D0F019BDFB3F" dmnElementRef="_073E3AD9-F2C8-46B0-9188-D0F019BDFB3F">
+        <di:waypoint x="100" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_A09985AE-1261-4BD2-96A9-329C4B08BC2C" dmnElementRef="_A09985AE-1261-4BD2-96A9-329C4B08BC2C">
+        <di:waypoint x="275" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_506A2269-62F7-4267-97A9-8D6A4C2CBA72" dmnElementRef="_506A2269-62F7-4267-97A9-8D6A4C2CBA72">
+        <di:waypoint x="450" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_E1026573-1660-459A-9B3A-1579CF09F5ED" dmnElementRef="_E1026573-1660-459A-9B3A-1579CF09F5ED">
+        <di:waypoint x="625" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_6FA9CF55-8C3C-4C60-B6D2-966BF0478DB4" dmnElementRef="_6FA9CF55-8C3C-4C60-B6D2-966BF0478DB4">
+        <di:waypoint x="800" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_9B201F0D-F93F-45C3-B9BD-A5A077938271" dmnElementRef="_9B201F0D-F93F-45C3-B9BD-A5A077938271">
+        <di:waypoint x="975" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_095E3C13-A00F-4A11-967D-65E2C3415AB2" dmnElementRef="_095E3C13-A00F-4A11-967D-65E2C3415AB2">
+        <di:waypoint x="1150" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_B33B95E4-7C78-4615-9D9B-333534CAB19B" dmnElementRef="_B33B95E4-7C78-4615-9D9B-333534CAB19B">
+        <di:waypoint x="1325" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_C836B323-293F-4951-88E0-B31AE39802EE" dmnElementRef="_C836B323-293F-4951-88E0-B31AE39802EE">
+        <di:waypoint x="1500" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_F359ED54-BC5C-4B83-9BB9-C28B4CD4395F" dmnElementRef="_F359ED54-BC5C-4B83-9BB9-C28B4CD4395F">
+        <di:waypoint x="1675" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_5772B087-CF87-4CC2-AF06-6C330C3C11D1" dmnElementRef="_5772B087-CF87-4CC2-AF06-6C330C3C11D1">
+        <di:waypoint x="1850" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_D42A0471-6F51-48BD-8F05-017ACE43D029" dmnElementRef="_D42A0471-6F51-48BD-8F05-017ACE43D029">
+        <di:waypoint x="2025" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_8893DF23-EDC8-4AB3-B198-E44EA32E85E4" dmnElementRef="_8893DF23-EDC8-4AB3-B198-E44EA32E85E4">
+        <di:waypoint x="2200" y="250"/>
+        <di:waypoint x="1150" y="75"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</dmn:definitions>

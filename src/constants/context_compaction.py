@@ -1,0 +1,1 @@
+CONTEXT_COMPACTION_AGENT_NAME = "context_compaction_agent"

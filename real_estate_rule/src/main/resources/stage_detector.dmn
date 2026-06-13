@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dmn:definitions xmlns:dmn="http://www.omg.org/spec/DMN/20180521/MODEL/" xmlns="https://kie.apache.org/dmn/_F1D589E3-4E7B-4998-9240-6B863F9ED649" xmlns:feel="http://www.omg.org/spec/DMN/20180521/FEEL/" xmlns:kie="http://www.drools.org/kie/dmn/1.2" xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="_6F70A37B-66DB-4986-8311-5B35241097AD" name="stage_detector" typeLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/" namespace="https://kie.apache.org/dmn/_F1D589E3-4E7B-4998-9240-6B863F9ED649">
+  <dmn:extensionElements/>
+  <dmn:itemDefinition id="_EB7536D4-A418-4497-9BCA-4C524175A03D" name="StageOutput" isCollection="false">
+    <dmn:itemComponent id="_0C6773F7-726C-44D6-8A43-73AE4FC161FC" name="StageOutput" isCollection="false">
+      <dmn:itemComponent id="_C935A600-F42E-4029-BB74-6904A1ACD58B" name="next_stage" isCollection="false">
+        <dmn:typeRef>string</dmn:typeRef>
+      </dmn:itemComponent>
+      <dmn:itemComponent id="_666CB904-57F9-4185-A139-1549649EB7F7" name="next_status" isCollection="false">
+        <dmn:typeRef>string</dmn:typeRef>
+      </dmn:itemComponent>
+    </dmn:itemComponent>
+  </dmn:itemDefinition>
+  <dmn:itemDefinition id="_E4199843-4009-4848-9D87-806E2915616D" name="ListString" isCollection="true">
+    <dmn:typeRef>string</dmn:typeRef>
+  </dmn:itemDefinition>
+  <dmn:decision id="_9AB1AA73-EA71-483E-8E90-CCA2F8B4D5A6" name="output">
+    <dmn:extensionElements/>
+    <dmn:variable id="_9C58627D-D5DD-474B-AC7D-3F9F45EA1654" name="output" typeRef="StageOutput"/>
+    <dmn:informationRequirement id="_6010B576-64FE-490B-90B6-C6570EB72CFC">
+      <dmn:requiredInput href="#_02FC3937-68E7-4D13-89DB-A6717EA2367E"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_2EC0B3F0-81B0-41B4-AA48-4CE7168104B4">
+      <dmn:requiredInput href="#_A8EB7F07-6035-4DE2-9EF5-97668B9803B5"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_BB7B5AE7-1E5E-412D-B943-3D726D953897">
+      <dmn:requiredInput href="#_91C40134-BAD4-478D-A026-4E9BAC4217A1"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_02CA45E8-79F8-4CF4-9DA7-49FB8B7B42B6">
+      <dmn:requiredInput href="#_E6E30645-527E-4B76-980A-46DD47AED8EA"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_D4FE9238-5E97-4972-98EE-1EB2CCD8323B">
+      <dmn:requiredInput href="#_24776646-07F4-4D2A-A8D5-44BEE17E1F11"/>
+    </dmn:informationRequirement>
+    <dmn:informationRequirement id="_6E538EB3-7B74-4143-9A1F-FF9681C40110">
+      <dmn:requiredInput href="#_FBDB6B3A-2E95-4A87-8F3D-945847D10F20"/>
+    </dmn:informationRequirement>
+    <dmn:decisionTable id="_D6CB376D-059D-4B83-9416-6FE43A8F977B" hitPolicy="FIRST" preferredOrientation="Rule-as-Row">
+      <dmn:input id="_F0573F8A-7008-4373-88F7-78084E6D30EF">
+        <dmn:inputExpression id="_8DED23E7-0FB5-45B9-A683-C045FF9E7100" typeRef="boolean">
+          <dmn:text>has_product_inquiry</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_FCBBCEC3-B50D-40C2-9BF8-9492694E82F7">
+        <dmn:inputExpression id="_F426E009-FC52-4263-84F2-CC37E26FE39D" typeRef="boolean">
+          <dmn:text>has_detected_purpose</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_9BD878C1-AAA1-4A4D-8F46-D5E43B185020">
+        <dmn:inputExpression id="_9DE55C4C-8680-4C70-A5F4-65B980C0817B" typeRef="boolean">
+          <dmn:text>has_collected_phone</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_0FCF6A96-7252-4C19-8B59-E4FDC5168A7C">
+        <dmn:inputExpression id="_9BC0C9EE-BA57-433D-9146-6780C8CE1CF5" typeRef="boolean">
+          <dmn:text>has_collected_budget</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_49E96353-59A9-40E0-807E-C7EE9F704E90">
+        <dmn:inputExpression id="_A5237D78-94D7-45E5-BAAD-466AF4D2D98F" typeRef="boolean">
+          <dmn:text>has_scheduled</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:input id="_08192494-5120-49A7-841E-A5EECBB58C1E">
+        <dmn:inputExpression id="_3DE302AE-14E6-41D1-8087-AB83EECC5A30" typeRef="boolean">
+          <dmn:text>has_commit_signal</dmn:text>
+        </dmn:inputExpression>
+      </dmn:input>
+      <dmn:output id="_602D7A85-4082-4F55-BE61-6143C28C2459"/>
+      <dmn:annotation name="annotation-1"/>
+      <dmn:rule id="_6DAF81A5-A05F-406A-8771-E68BE603F59F">
+        <dmn:inputEntry id="_DFC7124B-0A88-41FA-BCC8-DE8D8F68222D">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_984BBD0A-AC57-4FD3-9985-2652D269DE6A">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_ADD09A19-E5F3-4068-97E7-31C54113046D">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_2D955867-815D-4E3B-99C7-CA2E87370450">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FD8F86AB-654F-4903-9388-1BC00CE337D4">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_FA4AE4CE-5447-44D6-A08B-F02143E5FB67">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_7890D772-6231-4B5B-A48B-F3DE9DFBD01B">
+          <dmn:text>"awareness"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_6EC99CAC-A61C-4016-9498-3BFDBB1D1F23">
+        <dmn:inputEntry id="_88FA7939-F193-4A64-B12E-F96387EE21D0">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_78AC5B0A-4078-4DDF-BEAD-FD20A519E9CF">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_9E3A18A4-3087-41D5-8612-FAE92B2FA4FF">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_4C213C97-0068-4830-A16F-7A94CADF4B1C">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_3CAE85F9-C3D3-40F5-A233-A676B6904926">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0CDD8CE8-FF02-4291-A9D8-48F511D8EB57">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_74EF73E1-7E03-4C07-A30F-9FFC30517053">
+          <dmn:text>"interest"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_359E3FCD-A51A-430F-81F7-579E2B8171EB">
+        <dmn:inputEntry id="_C0EAE677-416A-4436-882D-78A4FDCE99A3">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_175DA799-261C-4A85-BE29-8C1472A0CD23">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5FCE4C17-7A9B-4C29-9228-4C8771AC4AA7">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_67692D46-9664-4AFB-975B-AE349C9CEC5B">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_BCF7F20C-AD16-4EA5-B02C-84200E047588">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_219EB745-26DA-44C2-8DEB-07C976543625">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_99223D67-DF2D-4D89-BECE-2D270EAC8E34">
+          <dmn:text>"consideration"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_8395BC37-F7C9-4058-AB87-058C48F5CA7E">
+        <dmn:inputEntry id="_8684D39E-DB4B-4A64-8093-D9E015AEF43E">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_7D4A4944-2FD0-4381-8FE2-E37840C273B9">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_0438995C-CB58-4F5B-8EC1-425D40CB17E9">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_60D14813-DDAB-4417-A04B-D2D4AC9D952E">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_26D80D54-F74C-4E88-ADB3-A54B98100780">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_12410687-8638-4DE5-AB9D-85A44E7AD784">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_542D890A-6CC9-4DCE-A8F2-E023C48F37F5">
+          <dmn:text>"qualification"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_ACE9B6C5-083C-4275-914F-F6DD0917DE75">
+        <dmn:inputEntry id="_DBFE3881-064F-4E7D-8418-806FD7C0B2C6">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1C1BED67-DBCE-48BC-817A-C69F9CA9FE74">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_40C1DB54-B359-408C-AEFB-35EC8789213D">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_EE27B667-16B1-4CB6-9D6E-089B57FF1060">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_AF873D27-36FB-4FFB-9918-BD695908657E">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1E8A1AC9-EA24-4BF5-8A83-BE72C418CE6F">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_6265C419-36C2-4B0E-AD44-54C1EECCC5E7">
+          <dmn:text>"decision"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_F48D4934-C547-4607-A3E7-80A58F661534">
+        <dmn:inputEntry id="_65DC4C05-6066-4CA4-AD33-208730FADCE2">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_7C8209C8-7F83-49FD-933A-36DE7509EEE8">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_93142989-EF1B-431B-A162-F3FA204B4D51">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_C4D08B7C-9F29-461E-A7B1-F39964BA3AF4">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_1F5A661D-1BB8-44F1-9864-594BFDBAB88A">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_5138A428-D6CD-45A9-8D4E-6290EA69BA47">
+          <dmn:text>false</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_1C6AEA80-724A-47E5-B4D1-E46FC6E8C000">
+          <dmn:text>"adoption"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_7F76DC4E-B6CE-4CC2-8D7F-7223AE9442CD">
+        <dmn:inputEntry id="_0B944F1B-0E40-4B1B-92C5-93349A513137">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_76E4810A-B6BF-4906-8ED6-3C349E6460CE">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_66D3E30E-661C-4FD1-80F3-6A38F4CCA6D6">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_6FF2F88B-9D3A-4893-94E1-F79024925952">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_AA92340B-8781-4FFD-BE12-0C0FF39DC70C">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_3742DC4B-BDB0-4AF6-B67A-BF8C0D1F8A1F">
+          <dmn:text>true</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_72E52E18-102B-41B8-BD91-104CEA50AB1F">
+          <dmn:text>"retention"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+      <dmn:rule id="_79530D6C-310A-4E18-8C62-1A84D642DE51">
+        <dmn:inputEntry id="_70E3ADB9-462B-4922-986B-9AE2BF3C9CDF">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_178E537E-C15A-402B-932C-D3E10A11CF53">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_AB596614-2C9A-453B-9B8B-3A5EBEC6C5C5">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_89ADCCCB-A9E7-4893-9576-77FDD995E387">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_E2CE9CB3-8211-4CCD-A3F9-06DD93241F1A">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:inputEntry id="_70DA4B89-0BE1-4B7F-A950-8B9E5A28C981">
+          <dmn:text>-</dmn:text>
+        </dmn:inputEntry>
+        <dmn:outputEntry id="_438EC79B-1A7F-405A-8672-22C01C347B92">
+          <dmn:text>"awareness"</dmn:text>
+        </dmn:outputEntry>
+        <dmn:annotationEntry>
+          <dmn:text/>
+        </dmn:annotationEntry>
+      </dmn:rule>
+    </dmn:decisionTable>
+  </dmn:decision>
+  <dmn:inputData id="_02FC3937-68E7-4D13-89DB-A6717EA2367E" name="has_detected_purpose">
+    <dmn:extensionElements/>
+    <dmn:variable id="_679341CC-FA38-4465-B439-9FFFE9425A12" name="has_detected_purpose" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_A8EB7F07-6035-4DE2-9EF5-97668B9803B5" name="has_commit_signal">
+    <dmn:extensionElements/>
+    <dmn:variable id="_7BA2E2A6-3BCC-4B94-98AA-33DC0B634029" name="has_commit_signal" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_91C40134-BAD4-478D-A026-4E9BAC4217A1" name="has_collected_budget">
+    <dmn:extensionElements/>
+    <dmn:variable id="_9EDD7D41-7E14-487B-ADF9-2F71B10D3F8A" name="has_collected_budget" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_E6E30645-527E-4B76-980A-46DD47AED8EA" name="has_scheduled">
+    <dmn:extensionElements/>
+    <dmn:variable id="_337835FF-056D-4DAB-9F99-A1D089C7C4D5" name="has_scheduled" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_24776646-07F4-4D2A-A8D5-44BEE17E1F11" name="has_collected_phone">
+    <dmn:extensionElements/>
+    <dmn:variable id="_AF0F35F9-D8FC-4C09-BC41-03B8BAA75C57" name="has_collected_phone" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmn:inputData id="_FBDB6B3A-2E95-4A87-8F3D-945847D10F20" name="has_product_inquiry">
+    <dmn:extensionElements/>
+    <dmn:variable id="_55CDB9FB-1342-4D5A-91EF-D8A767BAA6F9" name="has_product_inquiry" typeRef="boolean"/>
+  </dmn:inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_441BA189-DE08-44C6-ABA1-6F28D2B3A87B" name="DRG">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_D6CB376D-059D-4B83-9416-6FE43A8F977B">
+            <kie:width>50</kie:width>
+            <kie:width>164</kie:width>
+            <kie:width>120</kie:width>
+            <kie:width>184</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>162</kie:width>
+            <kie:width>155</kie:width>
+            <kie:width>688</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="dmnshape-drg-_9AB1AA73-EA71-483E-8E90-CCA2F8B4D5A6" dmnElementRef="_9AB1AA73-EA71-483E-8E90-CCA2F8B4D5A6" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="664" y="53" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_02FC3937-68E7-4D13-89DB-A6717EA2367E" dmnElementRef="_02FC3937-68E7-4D13-89DB-A6717EA2367E" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1500" y="313" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_A8EB7F07-6035-4DE2-9EF5-97668B9803B5" dmnElementRef="_A8EB7F07-6035-4DE2-9EF5-97668B9803B5" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1300" y="313" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_91C40134-BAD4-478D-A026-4E9BAC4217A1" dmnElementRef="_91C40134-BAD4-478D-A026-4E9BAC4217A1" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="1077.2990654205607" y="313.3421052631579" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_E6E30645-527E-4B76-980A-46DD47AED8EA" dmnElementRef="_E6E30645-527E-4B76-980A-46DD47AED8EA" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="894" y="314" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_24776646-07F4-4D2A-A8D5-44BEE17E1F11" dmnElementRef="_24776646-07F4-4D2A-A8D5-44BEE17E1F11" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="681" y="313.3421052631579" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="dmnshape-drg-_FBDB6B3A-2E95-4A87-8F3D-945847D10F20" dmnElementRef="_FBDB6B3A-2E95-4A87-8F3D-945847D10F20" isCollapsed="false">
+        <dmndi:DMNStyle>
+          <dmndi:FillColor red="255" green="255" blue="255"/>
+          <dmndi:StrokeColor red="0" green="0" blue="0"/>
+          <dmndi:FontColor red="0" green="0" blue="0"/>
+        </dmndi:DMNStyle>
+        <dc:Bounds x="474.61599013276646" y="313.3421052631579" width="100" height="50"/>
+        <dmndi:DMNLabel/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="dmnedge-drg-_6010B576-64FE-490B-90B6-C6570EB72CFC" dmnElementRef="_6010B576-64FE-490B-90B6-C6570EB72CFC">
+        <di:waypoint x="1550" y="338"/>
+        <di:waypoint x="764" y="78"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_2EC0B3F0-81B0-41B4-AA48-4CE7168104B4" dmnElementRef="_2EC0B3F0-81B0-41B4-AA48-4CE7168104B4">
+        <di:waypoint x="1350" y="338"/>
+        <di:waypoint x="764" y="78"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_BB7B5AE7-1E5E-412D-B943-3D726D953897" dmnElementRef="_BB7B5AE7-1E5E-412D-B943-3D726D953897">
+        <di:waypoint x="1127.2990654205607" y="338.3421052631579"/>
+        <di:waypoint x="764" y="78"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_02CA45E8-79F8-4CF4-9DA7-49FB8B7B42B6" dmnElementRef="_02CA45E8-79F8-4CF4-9DA7-49FB8B7B42B6">
+        <di:waypoint x="944" y="339"/>
+        <di:waypoint x="764" y="78"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_D4FE9238-5E97-4972-98EE-1EB2CCD8323B" dmnElementRef="_D4FE9238-5E97-4972-98EE-1EB2CCD8323B">
+        <di:waypoint x="731" y="338.3421052631579"/>
+        <di:waypoint x="764" y="78"/>
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="dmnedge-drg-_6E538EB3-7B74-4143-9A1F-FF9681C40110" dmnElementRef="_6E538EB3-7B74-4143-9A1F-FF9681C40110">
+        <di:waypoint x="524.6159901327665" y="338.3421052631579"/>
+        <di:waypoint x="714" y="103"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</dmn:definitions>

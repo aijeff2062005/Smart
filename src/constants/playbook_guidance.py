@@ -1,0 +1,4 @@
+PLAYBOOK_GUIDANCE_MODEL_NAME = "playbook_guidance_agent"
+PLAYBOOK_GUIDANCE_AGENT_APP_NAME = "playbook_guidance_agent"
+PLAYBOOK_GUIDANCE_RESPONSE_STATE_KEY = "playbook_guidance_response"
+PLAYBOOK_ANSWER_GUIDANCE_STATE_KEY = "playbook_answer_guidance"
